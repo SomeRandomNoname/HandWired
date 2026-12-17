@@ -21,9 +21,7 @@ internal static class HandWired
         Board gameBoard = new Board();
         gameBoard.AddElement(new Element(Raylib.LoadTexture("transistor.png"), gameBoard));
         gameBoard.AddElement(new Element(Raylib.LoadTexture("redcircle.png"), gameBoard));
-        CircuitElement el = new CircuitElement(Raylib.LoadTexture("diode.png"), gameBoard);
-        el.AddConnectionPoint(gameBoard);
-        gameBoard.AddElement(el);
+        gameBoard.AddElement(new Diode(gameBoard));
         while (!Raylib.WindowShouldClose())
         {
             Raylib.BeginDrawing();
@@ -48,6 +46,21 @@ internal static class HandWired
                 currentlyHeld = null;
             }
             if (Raylib.IsKeyPressed(KeyboardKey.F11)) Raylib.ToggleBorderlessWindowed();
+
+            if (Raylib.IsKeyPressed(KeyboardKey.B))
+            {
+                foreach (Element el in gameBoard.activeElements)
+                {
+                    if (el is Diode diode) diode.TurnOn();
+                }
+            }
+            if (Raylib.IsKeyReleased(KeyboardKey.B))
+            {
+                foreach (Element el in gameBoard.activeElements)
+                {
+                    if (el is Diode diode) diode.TurnOff();
+                }
+            }
 
 
 

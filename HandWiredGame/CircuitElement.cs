@@ -1,17 +1,16 @@
 using Raylib_cs;
 
-class CircuitElement : Element
+public class CircuitElement : Element
 {
-    List<ConnectionPoint> connectionPoints = new();
+    protected List<ConnectionPoint> connectionPoints = new();
     public CircuitElement(Texture2D sprite, Board board) : base(sprite, board)
     {
 
     }
 
-    public void AddConnectionPoint(Board board)
+    public void AddConnectionPoint(int Xoffset, int Yoffset, Board board)
     {
-        connectionPoints.Add(new ConnectionPoint(55, 70, board));
-        connectionPoints.Add(new ConnectionPoint(25, 70, board));
+        connectionPoints.Add(new ConnectionPoint(Xoffset, Yoffset, board));
     }
 
     public override void Draw()
@@ -27,12 +26,13 @@ class CircuitElement : Element
 
 public class ConnectionPoint : Element
 {
-    bool isConnected;
+    public ConnectionPoint connectedTo;
     public int Xoffset;
     public int Yoffset;
     public ConnectionPoint(int Xoffset, int Yoffset, Board board) : base(Raylib.LoadTexture("graycircle.png"), board, 20, 20)
     {
         this.Xoffset = Xoffset;
         this.Yoffset = Yoffset;
+        connectedTo = null;
     }
 }

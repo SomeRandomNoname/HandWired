@@ -9,7 +9,7 @@ public class Element
     public int Width;
     public int Height;
 
-    Texture2D sprite;
+    protected Texture2D sprite;
     public Element(Texture2D sprite, Board board)
     {
         X = 500; Y = 500; Width = 100; Height = 100;
