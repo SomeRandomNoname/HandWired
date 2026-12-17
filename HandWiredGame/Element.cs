@@ -1,0 +1,37 @@
+using System.Numerics;
+using Raylib_cs;
+
+public class Element
+
+{
+    public int X;
+    public int Y;
+    public int Width;
+    public int Height;
+
+    Texture2D sprite;
+    public Element(Texture2D sprite, Board board)
+    {
+        X = 500; Y = 500; Width = 100; Height = 100;
+        this.sprite = sprite;
+        board.AddElement(this);
+    }
+    public Element(Texture2D sprite, Board board, int Width, int Height)
+    {
+        X = 500; Y = 500; this.Width = Width; this.Height = Height;
+        this.sprite = sprite;
+        board.AddElement(this);
+    }
+
+    public void UpdateCoordinates(int x, int y)
+    {
+        X = x;
+        Y = y;
+    }
+    virtual public void Draw()
+    {
+        Rectangle source = new Rectangle(0, 0, sprite.Width, sprite.Height);
+        Rectangle dest = new Rectangle(X, Y, Width, Height);
+        Raylib.DrawTexturePro(sprite, source, dest, Vector2.Zero, 0, Color.White);
+    }
+}
