@@ -10,6 +10,32 @@ public class EventProcessor
 
     public void processEvents(Board board)
     {
+
+        foreach(Element element in board.activeElements)
+        {
+            if (element is CircuitElement el)
+            {
+                if (el is Button butt)
+                {
+                    if (butt.isPressed)
+                    {
+                        butt.ActivateConnectionPoint(0);
+                    }
+                    else butt.DeActivateConnectionPoint(0);
+                }
+                if (el is Diode diode)
+                {
+                    if (diode.connectionPoints[1].isActive)
+                    {
+                        diode.TurnOn();
+                    }
+                    else diode.TurnOff();
+                }
+            }
+        }
+
+
+
         //Processing LMB
         if (Raylib.IsMouseButtonDown(MouseButton.Left))
         {
@@ -37,6 +63,7 @@ public class EventProcessor
             else button.UnPress();
         }
         
+
         
         
         if (Raylib.IsMouseButtonReleased(MouseButton.Left))

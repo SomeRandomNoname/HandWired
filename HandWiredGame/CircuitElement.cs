@@ -21,5 +21,17 @@ public class CircuitElement : Element
             point.Draw();
         }
     }
+    public void ActivateConnectionPoint(int index)
+    {
+        if (connectionPoints.Count <= index) return;
+
+        connectionPoints[index].Activate();
+    }
+    public void DeActivateConnectionPoint(int index)
+    {
+        if (connectionPoints.Count <= index) return;
+
+        connectionPoints[index].DeActivate();
+    }
 }
 

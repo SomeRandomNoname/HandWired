@@ -15,7 +15,11 @@ public class Wire : Element
 
     override public void Draw()
     {
-        Raylib.DrawLineBezier(new Vector2(from.X + 10, from.Y + 10), new Vector2(to.X + 10, to.Y + 10), 5, Raylib_cs.Color.Orange);
+        if (from != null && to != null)
+        {
+            Raylib.DrawLineBezier(new Vector2(from.X + 10, from.Y + 10), new Vector2(to.X + 10, to.Y + 10), 5, Raylib_cs.Color.Orange);
+        }
+        
     }
 
 }

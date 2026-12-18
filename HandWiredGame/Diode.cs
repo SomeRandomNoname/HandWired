@@ -2,7 +2,7 @@ using Raylib_cs;
 
 public class Diode : CircuitElement
 {
-    bool isLitUp;
+    public bool isLitUp;
     Texture2D turnedOnSprite;
     Texture2D turnedOffSprite;
     public Diode(Board board) : base(Raylib.LoadTexture("assets/diode.png"), board)

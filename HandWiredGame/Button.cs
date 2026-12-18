@@ -2,7 +2,7 @@ using Raylib_cs;
 
 public class Button : CircuitElement
 {
-    bool isPressed;
+    public bool isPressed;
     Texture2D upSprite;
     Texture2D downSprite;
     public Button(Board board) : base(Raylib.LoadTexture("assets/button.png"), board)
@@ -28,5 +28,7 @@ public class Button : CircuitElement
         isPressed = false;
         sprite = upSprite;
     }
+
+    
 
 }
