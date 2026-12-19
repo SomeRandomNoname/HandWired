@@ -1,8 +1,11 @@
 using Raylib_cs;
+using System.Numerics;
+using System.Reflection.Metadata.Ecma335;
 
 public class EventProcessor
 {
     Element currentlyHeld = null;
+    ConnectionPoint selectedPoint = null;
     public EventProcessor()
     {
         
@@ -34,7 +37,35 @@ public class EventProcessor
             }
         }
 
+        if (Raylib.IsKeyPressed(KeyboardKey.C))
+        {
+            List<Element> allElementsAt = board.GetAllElementsAt(Raylib.GetMousePosition());
+            if (board.GetElementAt(Raylib.GetMousePosition()) == null)
+            {
+                Console.WriteLine("Unselected a ConnectionPoint");
+                selectedPoint = null;
+            }
+            else
+            {
+                foreach(Element el in allElementsAt)
+                {
+                    if (el is ConnectionPoint point)
+                    {
+                        Console.WriteLine("Selected a new ConnectionPoint");
+                        selectedPoint = point;
+                        break;
+                    }
+                    
+                }
+            }
+            
+            
+        }
 
+        if (selectedPoint != null)
+        {
+            Raylib.DrawLineBezier(new Vector2(selectedPoint.X + 10, selectedPoint.Y + 10), Raylib.GetMousePosition(), 5, Raylib_cs.Color.Orange);
+        }
 
         //Processing LMB
         if (Raylib.IsMouseButtonDown(MouseButton.Left))
