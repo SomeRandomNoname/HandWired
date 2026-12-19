@@ -14,6 +14,7 @@ public class EventProcessor
     public void processEvents(Board board)
     {
 
+        //Processing Button Pressing
         foreach(Element element in board.activeElements)
         {
             if (element is CircuitElement el)
@@ -37,29 +38,29 @@ public class EventProcessor
             }
         }
 
+        //Processing Wire Creation
         if (Raylib.IsKeyPressed(KeyboardKey.C))
         {
+            //Get all elements on cursor
             List<Element> allElementsAt = board.GetAllElementsAt(Raylib.GetMousePosition());
-            if (board.GetElementAt(Raylib.GetMousePosition()) == null)
+
+            foreach(Element el in allElementsAt)
             {
-                Console.WriteLine("Unselected a ConnectionPoint");
-                selectedPoint = null;
-            }
-            else
-            {
-                foreach(Element el in allElementsAt)
+                if (el is ConnectionPoint point)
                 {
-                    if (el is ConnectionPoint point)
+                    if (selectedPoint == null)
                     {
-                        Console.WriteLine("Selected a new ConnectionPoint");
                         selectedPoint = point;
                         break;
                     }
-                    
+                    if (selectedPoint != null)
+                    {
+                        selectedPoint.ConnectTo(point, board);
+                        selectedPoint = null;
+                        break;
+                    }
                 }
             }
-            
-            
         }
 
         if (selectedPoint != null)

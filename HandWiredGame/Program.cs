@@ -26,9 +26,6 @@ internal static class HandWired
 
         Button button = new Button(gameBoard);
         gameBoard.AddElement(button);
-
-        gameBoard.AddElement(new Wire(gameBoard, button.connectionPoints[0], diode.connectionPoints[0]));
-        button.connectionPoints[0].ConnectTo(diode.connectionPoints[1]);
         
         while (!Raylib.WindowShouldClose())
         {
