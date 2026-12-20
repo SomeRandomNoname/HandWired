@@ -10,6 +10,12 @@ public class ConnectionPoint : Element
         this.Yoffset = Yoffset;
         isActive = false;
     }
+    public ConnectionPoint(int Xoffset, int Yoffset, Texture2D texture) : base(texture, 20, 20)
+    {
+        this.Xoffset = Xoffset;
+        this.Yoffset = Yoffset;
+        isActive = false;
+    }
     public override void Draw()
     {
         base.Draw();

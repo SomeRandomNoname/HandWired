@@ -13,8 +13,10 @@ public class EventProcessor
         
     }
 
-    public void processEvents(Board board)
+    public void processEvents(Board board, UserUI userUI)
     {
+
+        userUI.DrawAllElements();
 
         bool wiresChanged = true;
         foreach(Element el in board.activeElements)

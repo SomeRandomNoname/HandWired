@@ -20,6 +20,8 @@ internal static class HandWired
         EventProcessor eventProcessor = new EventProcessor();
 
         Board gameBoard = new Board();
+        UserUI userUI = new UserUI();
+        userUI.activateElement(userUI.UIElements[0]);
 
         Diode diode = new Diode(gameBoard);
         gameBoard.AddElement(diode);
@@ -35,7 +37,7 @@ internal static class HandWired
             Raylib.ClearBackground(Color.DarkPurple);
 
             
-            eventProcessor.processEvents(gameBoard);
+            eventProcessor.processEvents(gameBoard, userUI);
 
 
             gameBoard.DrawAllElements();
