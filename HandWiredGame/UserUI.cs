@@ -6,7 +6,7 @@ public class UserUI
     public List<UIElement> UIElements = new();
     public UserUI()
     {
-        UIElements.Add(new UIElement(Raylib.LoadTexture("assets/missingtexture.png"), "Button"));
+        UIElements.Add(new Toolbar());
     }
     public void DrawAllElements()
     {
