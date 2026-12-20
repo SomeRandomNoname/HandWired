@@ -2,14 +2,14 @@ using Raylib_cs;
 public class CircuitElement : Element
 {
     public List<ConnectionPoint> connectionPoints = new();
-    public CircuitElement(Texture2D sprite, Board board) : base(sprite, board)
+    public CircuitElement(Texture2D sprite) : base(sprite)
     {
 
     }
 
-    public void AddConnectionPoint(int Xoffset, int Yoffset, Board board)
+    public void AddConnectionPoint(int Xoffset, int Yoffset)
     {
-        connectionPoints.Add(new ConnectionPoint(Xoffset, Yoffset, board));
+        connectionPoints.Add(new ConnectionPoint(Xoffset, Yoffset));
     }
 
     public override void Draw()

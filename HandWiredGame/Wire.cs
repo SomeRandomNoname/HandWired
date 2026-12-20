@@ -4,20 +4,23 @@ using Raylib_cs;
 
 public class Wire : Element
 {
-    ConnectionPoint from;
-    ConnectionPoint to;
+    public ConnectionPoint connectionFirst;
+    public ConnectionPoint connectionSecond;
 
-    public Wire(Board board, ConnectionPoint from, ConnectionPoint to) : base(board)
+    public Wire(ConnectionPoint connectionFirst, ConnectionPoint connectionSecond) : base()
     {
-        this.from = from;
-        this.to = to;
+        this.connectionFirst = connectionFirst;
+        this.connectionSecond = connectionSecond;
     }
 
     override public void Draw()
     {
-        if (from != null && to != null)
+        if (connectionFirst != null && connectionSecond != null)
         {
-            Raylib.DrawLineBezier(new Vector2(from.X + 10, from.Y + 10), new Vector2(to.X + 10, to.Y + 10), 5, Raylib_cs.Color.Orange);
+            Raylib.DrawLineBezier(
+                new Vector2(connectionFirst.X + 10, connectionFirst.Y + 10),
+                 new Vector2(connectionSecond.X + 10, connectionSecond.Y + 10),
+                 5, Raylib_cs.Color.Orange);
         }
         
     }

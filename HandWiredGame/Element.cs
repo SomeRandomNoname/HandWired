@@ -10,23 +10,20 @@ public class Element
     public int Height;
 
     protected Texture2D sprite;
-    public Element(Board board)
+    public Element()
     {
         X = 500; Y = 500; Width = 1; Height = 1;
-        board.AddElement(this);
     }
 
-    public Element(Texture2D sprite, Board board)
+    public Element(Texture2D sprite)
     {
         X = 500; Y = 500; Width = 100; Height = 100;
         this.sprite = sprite;
-        board.AddElement(this);
     }
-    public Element(Texture2D sprite, Board board, int Width, int Height)
+    public Element(Texture2D sprite, int Width, int Height)
     {
         X = 500; Y = 500; this.Width = Width; this.Height = Height;
         this.sprite = sprite;
-        board.AddElement(this);
     }
 
     public void UpdateCoordinates(int x, int y)

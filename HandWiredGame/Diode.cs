@@ -5,11 +5,11 @@ public class Diode : CircuitElement
     public bool isLitUp;
     Texture2D turnedOnSprite;
     Texture2D turnedOffSprite;
-    public Diode(Board board) : base(Raylib.LoadTexture("assets/diode.png"), board)
+    public Diode(Board board) : base(Raylib.LoadTexture("assets/diode.png"))
     {
         isLitUp = false;
-        AddConnectionPoint(55, 70, board);
-        AddConnectionPoint(25, 70, board);
+        AddConnectionPoint(55, 70);
+        AddConnectionPoint(25, 70);
         turnedOnSprite = Raylib.LoadTexture("assets/diode.png");
         Image turnedOffImage = Raylib.LoadImage("assets/diode.png");
         Raylib.ImageColorTint(ref turnedOffImage, new Color(90, 90, 90, 255));

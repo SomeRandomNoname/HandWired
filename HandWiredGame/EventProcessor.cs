@@ -1,5 +1,7 @@
 using Raylib_cs;
+using System.Globalization;
 using System.Numerics;
+using System.Reflection.Metadata;
 using System.Reflection.Metadata.Ecma335;
 
 public class EventProcessor
@@ -14,6 +16,18 @@ public class EventProcessor
     public void processEvents(Board board)
     {
 
+        bool wiresChanged = true;
+        foreach(Element el in board.activeElements)
+        {
+            if (el is CircuitElement circEl)
+            {
+                foreach(ConnectionPoint point in circEl.connectionPoints)
+                {
+                    point.DeActivate();
+                }
+            }
+        }
+
         //Processing Button Pressing
         foreach(Element element in board.activeElements)
         {
@@ -27,6 +41,36 @@ public class EventProcessor
                     }
                     else butt.DeActivateConnectionPoint(0);
                 }
+            }
+        }
+
+        while(wiresChanged)
+        {
+            wiresChanged = false;
+            foreach(Element el in board.activeElements)
+            {
+                if (el is Wire wire)
+                {
+                    if (wire.connectionFirst.isActive && !wire.connectionSecond.isActive)
+                    {
+                        wire.connectionSecond.Activate();
+                        wiresChanged = true;
+                    }
+                    else if (wire.connectionSecond.isActive && !wire.connectionFirst.isActive)
+                    {
+                        wire.connectionFirst.Activate();
+                        wiresChanged = true;
+                    }
+                    else wiresChanged = false;
+                }
+            }
+        }
+        
+
+        foreach(Element element in board.activeElements)
+        {
+            if (element is CircuitElement el)
+            {
                 if (el is Diode diode)
                 {
                     if (diode.connectionPoints[1].isActive)
@@ -38,28 +82,35 @@ public class EventProcessor
             }
         }
 
+
         //Processing Wire Creation
         if (Raylib.IsKeyPressed(KeyboardKey.C))
         {
-            //Get all elements on cursor
-            List<Element> allElementsAt = board.GetAllElementsAt(Raylib.GetMousePosition());
-
-            foreach(Element el in allElementsAt)
+            List<Element> allElementsAtMouse = board.GetAllElementsAt(Raylib.GetMousePosition());
+            foreach (Element el in allElementsAtMouse)
             {
-                if (el is ConnectionPoint point)
+                if (el is not ConnectionPoint point) continue;
+                //If we havent selected anything yet
+                if (selectedPoint == null)
                 {
-                    if (selectedPoint == null)
-                    {
-                        selectedPoint = point;
-                        break;
-                    }
-                    if (selectedPoint != null)
-                    {
-                        selectedPoint.ConnectTo(point, board);
-                        selectedPoint = null;
-                        break;
-                    }
+                    selectedPoint = point;
+                    break;
                 }
+                //Unselecting the point
+                if (selectedPoint == point)
+                {
+                    selectedPoint = null;
+                    break;
+                }
+                //If we are trying to connect points that are already connected
+                if (board.RemoveWire(selectedPoint, point))
+                {
+                    selectedPoint = null;
+                    break;
+                }
+                //If we are trying to connect points that arent connected yet
+                board.AddElement(new Wire(selectedPoint, point));
+                selectedPoint = null;
             }
         }
 
