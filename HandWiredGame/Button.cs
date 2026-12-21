@@ -29,6 +29,10 @@ public class Button : CircuitElement
         sprite = upSprite;
     }
 
-    
+    public override void Update()
+    {
+        if (isPressed) ActivateConnectionPoint(0);
+        else DeActivateConnectionPoint(0);
+    }
 
 }

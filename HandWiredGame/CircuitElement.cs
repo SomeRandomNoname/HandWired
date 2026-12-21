@@ -1,4 +1,5 @@
 using Raylib_cs;
+using System.Numerics;
 public class CircuitElement : Element
 {
     public List<ConnectionPoint> connectionPoints = new();
@@ -21,6 +22,15 @@ public class CircuitElement : Element
             point.Draw();
         }
     }
+    virtual public void Draw(Color tint)
+    {
+        base.Draw(tint);
+        foreach (ConnectionPoint point in connectionPoints)
+        {
+            point.UpdateCoordinates(X + point.Xoffset, Y + point.Yoffset);
+            point.Draw();
+        }
+    }
     public void ActivateConnectionPoint(int index)
     {
         if (connectionPoints.Count <= index) return;
@@ -32,6 +42,11 @@ public class CircuitElement : Element
         if (connectionPoints.Count <= index) return;
 
         connectionPoints[index].DeActivate();
+    }
+
+    virtual public void Update()
+    {
+        
     }
 }
 

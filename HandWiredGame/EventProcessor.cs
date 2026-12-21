@@ -15,10 +15,10 @@ public class EventProcessor
 
     public void processEvents(Board board, UserUI userUI)
     {
-
+        
         userUI.DrawAllElements();
-
-        bool wiresChanged = true;
+        
+        //Deactivate all ConnectionPoints
         foreach(Element el in board.activeElements)
         {
             if (el is CircuitElement circEl)
@@ -30,22 +30,17 @@ public class EventProcessor
             }
         }
 
-        //Processing Button Pressing
-        foreach(Element element in board.activeElements)
+        if (board.GetElementAt(Raylib.GetMousePosition()) is Button button)
         {
-            if (element is CircuitElement el)
+            if (Raylib.IsMouseButtonDown(MouseButton.Right))
             {
-                if (el is Button butt)
-                {
-                    if (butt.isPressed)
-                    {
-                        butt.ActivateConnectionPoint(0);
-                    }
-                    else butt.DeActivateConnectionPoint(0);
-                }
+                button.Press();
             }
+            else button.UnPress();
         }
 
+        board.Update();
+        bool wiresChanged = true;
         while(wiresChanged)
         {
             wiresChanged = false;
@@ -63,23 +58,6 @@ public class EventProcessor
                         wire.connectionFirst.Activate();
                         wiresChanged = true;
                     }
-                    else wiresChanged = false;
-                }
-            }
-        }
-        
-
-        foreach(Element element in board.activeElements)
-        {
-            if (element is CircuitElement el)
-            {
-                if (el is Diode diode)
-                {
-                    if (diode.connectionPoints[1].isActive)
-                    {
-                        diode.TurnOn();
-                    }
-                    else diode.TurnOff();
                 }
             }
         }
@@ -136,17 +114,8 @@ public class EventProcessor
                     (int)Raylib.GetMousePosition().X - (currentlyHeld.Width / 2),
                     (int)Raylib.GetMousePosition().Y - (currentlyHeld.Height / 2));
             }   
-
-            
         }
-        if (board.GetElementAt(Raylib.GetMousePosition()) is Button button)
-        {
-            if (Raylib.IsMouseButtonDown(MouseButton.Right))
-            {
-                button.Press();
-            }
-            else button.UnPress();
-        }
+        
         
 
         
@@ -173,6 +142,6 @@ public class EventProcessor
             }
         }
 
-        
+        board.Update();
     }
 }

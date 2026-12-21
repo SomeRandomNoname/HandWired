@@ -37,4 +37,10 @@ public class Element
         Rectangle dest = new Rectangle(X, Y, Width, Height);
         Raylib.DrawTexturePro(sprite, source, dest, Vector2.Zero, 0, Color.White);
     }
+    virtual public void Draw(Color tint)
+    {
+        Rectangle source = new Rectangle(0, 0, sprite.Width, sprite.Height);
+        Rectangle dest = new Rectangle(X, Y, Width, Height);
+        Raylib.DrawTexturePro(sprite, source, dest, Vector2.Zero, 0, tint);
+    }
 }

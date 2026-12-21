@@ -1,5 +1,6 @@
 using System.Net;
 using System.Numerics;
+using System.Runtime.InteropServices;
 using Raylib_cs;
 
 public class Board
@@ -37,22 +38,19 @@ public class Board
         foreach(Element el in activeElements)
         {
             Rectangle rect = new Rectangle(el.X, el.Y, el.Width, el.Height);
-            if (Raylib.CheckCollisionPointRec(point, rect))
+            if (!Raylib.CheckCollisionPointRec(point, rect)) continue;
+
+            if (el is not CircuitElement circEl)
             {
-                if (el is CircuitElement circEl)
-                {
-                    foreach(ConnectionPoint conPoint in circEl.connectionPoints)
-                    {
-                        Rectangle conPointRect = new Rectangle(conPoint.X, conPoint.Y, conPoint.Width, conPoint.Height);
-                        if (Raylib.CheckCollisionPointRec(point, conPointRect)) elementsAt.Add(conPoint);
-                    }
-                    elementsAt.Add(el);
-                }
-                else
-                {
-                    elementsAt.Add(el);
-                }
+                elementsAt.Add(el);
+                continue;
             }
+            
+            foreach(ConnectionPoint conPoint in circEl.connectionPoints)
+                {
+                    Rectangle conPointRect = new Rectangle(conPoint.X, conPoint.Y, conPoint.Width, conPoint.Height);
+                    if (Raylib.CheckCollisionPointRec(point, conPointRect)) elementsAt.Add(conPoint);
+                }
         }
         return elementsAt;
     }
@@ -85,5 +83,13 @@ public class Board
             }
         }
         return null;
+    }
+
+    public void Update()
+    {
+        foreach (Element el in activeElements)
+        {
+            if (el is CircuitElement circEl) circEl.Update(); 
+        }
     }
 }
