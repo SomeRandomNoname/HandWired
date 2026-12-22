@@ -37,7 +37,8 @@ public class Switch : CircuitElement, IClickable
 
     public override void Draw()
     {
-        base.Draw();
+        if (!isTurnedOn) base.Draw();
+        else base.Draw(new Color(90, 90, 90, 255));
         //Raylib.DrawRectangleLines(X, Y, Width, Height, Color.Red);
     }
 

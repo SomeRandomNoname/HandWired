@@ -25,10 +25,11 @@ public class EventProcessor
         //Recalculate all wire signals
         bool wiresChanged = true;
 
-        board.Update();
+        
 
         while (wiresChanged)
         {
+            board.Update();
             wiresChanged = false;
             foreach (Wire wire in board.allWires)
             {

@@ -23,17 +23,16 @@ internal static class HandWired
         UserUI userUI = new UserUI();
         userUI.activateElement(userUI.UIElements[0]);
 
-        Diode diode = new Diode();
-        gameBoard.AddElement(diode);
+        gameBoard.AddElement(new Diode());
+        gameBoard.AddElement(new Diode());
 
-        Button button = new Button();
-        gameBoard.AddElement(button);
+        gameBoard.AddElement(new Button());
 
-        Transistor transistor = new Transistor();
-        gameBoard.AddElement(transistor);
+        gameBoard.AddElement(new Transistor());
+        gameBoard.AddElement(new Transistor());
 
-        Switch sw = new Switch();
-        gameBoard.AddElement(sw);
+        gameBoard.AddElement(new Switch());
+        gameBoard.AddElement(new Switch());
         
         while (!Raylib.WindowShouldClose())
         {
@@ -42,7 +41,7 @@ internal static class HandWired
 
             Raylib.ClearBackground(Color.DarkPurple);
 
-            
+
             eventProcessor.processEvents(gameBoard, userUI);
 
 
