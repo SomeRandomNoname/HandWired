@@ -21,7 +21,7 @@ internal static class HandWired
 
         Board gameBoard = new Board();
         UserUI userUI = new UserUI();
-        userUI.activateElement(userUI.UIElements[0]);
+        userUI.AddElement(userUI.UIElements[0]);
 
         gameBoard.AddElement(new Diode());
         // gameBoard.AddElement(new Diode());
