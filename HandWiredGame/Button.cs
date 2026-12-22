@@ -12,7 +12,6 @@ public class Button : CircuitElement, IClickableRMB
     public override void Update()
     {
         if (isPressed) ActivateConnectionPoint(0);
-        else DeActivateConnectionPoint(0);
     }
 
     public void OnRMBPressed()

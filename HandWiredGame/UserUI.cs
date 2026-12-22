@@ -16,7 +16,7 @@ public class UserUI
             el.Draw();
         }
     }
-    public void activateElement(UIElement el)
+    public void AddElement(UIElement el)
     {
         activeElements.Add(el);
     }

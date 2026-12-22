@@ -54,6 +54,7 @@ public class CircuitElement : Element, IDraggable
 
     }
 
+    //Moving the Circuit Elements (copied from the EventProcessor)
     public void OnLMBDown(Board board, ref Element currentlyHeld)
     {
         if (board.GetElementAt(Raylib.GetMousePosition()) != null

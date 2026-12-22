@@ -18,7 +18,10 @@ public class Element
     }
     public Element(Texture2D sprite, int Width, int Height)
     {
-        X = 200; Y = 200; this.Width = Width; this.Height = Height;
+        X = 200;
+        Y = 200;
+        this.Width = Width;
+        this.Height = Height;
         this.sprite = sprite;
     }
 

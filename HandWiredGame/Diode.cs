@@ -15,11 +15,13 @@ public class Diode : CircuitElement
     public void TurnOn()
     {
         isLitUp = true;
+        connectionPoints[1].Activate();
 
     }
     public void TurnOff()
     {
         isLitUp = false;
+        connectionPoints[1].DeActivate();
     }
 
     public override void Update()
@@ -27,12 +29,10 @@ public class Diode : CircuitElement
         if (connectionPoints[0].isActive)
         {
             TurnOn();
-            connectionPoints[1].Activate();
         }
         else
         {
             TurnOff();
-            connectionPoints[1].DeActivate();
         }
     }
 

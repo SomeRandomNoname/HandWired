@@ -10,7 +10,7 @@ public class Switch : CircuitElement, IClickableRMB
         AddConnectionPoint(Width / 2, Height - 10, ConnectionPoint.Direction.Output);
     }
 
-    public void Toggle()
+    public void OnRMBPressed()
     {
         if (isTurnedOn)
         {
@@ -22,11 +22,6 @@ public class Switch : CircuitElement, IClickableRMB
             connectionPoints[0].Activate();
             isTurnedOn = true;
         }
-    }
-
-    public void OnRMBPressed()
-    {
-        Toggle();
     }
 
 

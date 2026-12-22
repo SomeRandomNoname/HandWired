@@ -21,13 +21,11 @@ public class EventProcessor
         ProcessInput(board, userUI);
         
         DeactivateAllInputConnectionPoints(board);
+
         board.Update();
 
         //Recalculate all wire signals
         bool wiresChanged = true;
-
-        
-
         while (wiresChanged)
         {
             wiresChanged = false;
@@ -37,7 +35,7 @@ public class EventProcessor
                 {
                     wiresChanged = true;
                     board.Update();
-                }    
+                }
             }
         }
 
@@ -81,33 +79,19 @@ public class EventProcessor
 
     public void ProcessInput(Board board, UserUI userUI)
     {
-        // //Processing LMB dragging
-        // if (Raylib.IsMouseButtonDown(MouseButton.Left))
-        // {
-        //     if (board.GetElementAt(Raylib.GetMousePosition()) != null
-        //     && currentlyHeld == null)
-        //     {
-        //         currentlyHeld = board.GetElementAt(Raylib.GetMousePosition());
-        //     }
-
-        //     if (currentlyHeld != null)
-        //     {
-        //         currentlyHeld.UpdateCoordinates(
-        //             (int)Raylib.GetMousePosition().X - (currentlyHeld.Width / 2),
-        //             (int)Raylib.GetMousePosition().Y - (currentlyHeld.Height / 2));
-        //     }
-        // }
-
         if (Raylib.IsMouseButtonDown(MouseButton.Left))
         {
+            //For regular IDraggable elements
             if (board.GetElementAt(Raylib.GetMousePosition()) is IDraggable el && currentlyHeld == null)
             {
                 el.OnLMBDown(board, ref currentlyHeld);
             }
+            //For UserUI IDraggable elements
             if (userUI.GetElementAt(Raylib.GetMousePosition()) is IDraggable uiEl && currentlyHeld == null)
             {
                 uiEl.OnLMBDown(board, ref currentlyHeld);
             }
+            //If we are holding something, move it with the cursor
             if (currentlyHeld != null)
             {
                 currentlyHeld.UpdateCoordinates(
@@ -115,11 +99,12 @@ public class EventProcessor
                     (int)Raylib.GetMousePosition().Y - (currentlyHeld.Height / 2));
             }
         }
-
+        //On releasing the currently held item
         if (Raylib.IsMouseButtonReleased(MouseButton.Left))
         {
             currentlyHeld = null;
         }
+        //Toggle fullscreen
         if (Raylib.IsKeyPressed(KeyboardKey.F11)) Raylib.ToggleBorderlessWindowed();
 
         if (Raylib.IsMouseButtonPressed(MouseButton.Right))
@@ -127,13 +112,6 @@ public class EventProcessor
             if (board.GetElementAt(Raylib.GetMousePosition()) is IClickableRMB el)
             {
                 el.OnRMBPressed();
-            }
-        }
-        if (Raylib.IsMouseButtonReleased(MouseButton.Right))
-        {
-            if (board.GetElementAt(Raylib.GetMousePosition()) is IClickableRMB el)
-            {
-                el.OnRMBReleased();
             }
         }
     }

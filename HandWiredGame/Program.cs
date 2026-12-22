@@ -41,12 +41,9 @@ internal static class HandWired
         {
             Raylib.BeginDrawing();
 
-
-            Raylib.ClearBackground(Color.DarkPurple);
-
+            Raylib.ClearBackground(Color.DarkGray);
 
             eventProcessor.processEvents(gameBoard, userUI);
-
 
             gameBoard.DrawAllElements();
 

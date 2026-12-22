@@ -41,7 +41,7 @@ public class Board
         foreach(Element el in activeElements)
         {
             Rectangle elementHitbox = new Rectangle(el.X, el.Y, el.Width, el.Height);
-            
+
             if (el is not CircuitElement circEl)
             {
                 elementsAt.Add(el);
