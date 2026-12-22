@@ -6,6 +6,7 @@ using Raylib_cs;
 public class Board
 {
     public List<Element> activeElements = new();
+    public List<Wire> allWires = new();
     public Board()
     {
 
@@ -14,12 +15,14 @@ public class Board
     {
         activeElements.Add(el);
     }
+    public void AddElement(Wire wire)
+    {
+        allWires.Add(wire);
+    }
     public void DrawAllElements()
     {
-        for (int i = 0; i < activeElements.Count; i++)
-        {
-            activeElements[i].Draw();
-        }
+        foreach(Element el in activeElements) el.Draw();
+        foreach(Wire wire in allWires) wire.Draw();
     }
 
     public Element GetElementAt(Vector2 point)
@@ -37,8 +40,8 @@ public class Board
         List<Element> elementsAt = new();
         foreach(Element el in activeElements)
         {
-            Rectangle rect = new Rectangle(el.X, el.Y, el.Width, el.Height);
-            if (!Raylib.CheckCollisionPointRec(point, rect)) continue;
+            Rectangle elementHitbox = new Rectangle(el.X, el.Y, el.Width, el.Height);
+            if (!Raylib.CheckCollisionPointRec(point, elementHitbox)) continue;
 
             if (el is not CircuitElement circEl)
             {
@@ -47,10 +50,10 @@ public class Board
             }
             
             foreach(ConnectionPoint conPoint in circEl.connectionPoints)
-                {
-                    Rectangle conPointRect = new Rectangle(conPoint.X, conPoint.Y, conPoint.Width, conPoint.Height);
-                    if (Raylib.CheckCollisionPointRec(point, conPointRect)) elementsAt.Add(conPoint);
-                }
+            {
+                Rectangle conPointRect = new Rectangle(conPoint.X, conPoint.Y, conPoint.Width, conPoint.Height);
+                if (Raylib.CheckCollisionPointRec(point, conPointRect)) elementsAt.Add(conPoint);
+            }
         }
         return elementsAt;
     }
@@ -60,26 +63,23 @@ public class Board
         Wire wire = FindWire(connectionFirst, connectionSecond);
         if (wire == null) return false;
 
-        activeElements.Remove(wire);
+        allWires.Remove(wire);
         return true;
         
     }
     public void RemoveWire(Wire wireToRemove)
     {
-        activeElements.Remove(wireToRemove);
+        allWires.Remove(wireToRemove);
     }
     public Wire FindWire(ConnectionPoint connectionFirst, ConnectionPoint connectionSecond)
     {
-        foreach(Element el in activeElements)
+        foreach(Wire wire in allWires)
         {
-            if (el is Wire wire)
-            {
-                if ((wire.connectionFirst == connectionFirst
+            if ((wire.connectionFirst == connectionFirst
             && wire.connectionSecond == connectionSecond) || (wire.connectionSecond == connectionFirst
             && wire.connectionFirst == connectionSecond))
             {
                 return wire;
-            }
             }
         }
         return null;

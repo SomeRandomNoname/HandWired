@@ -7,6 +7,10 @@ public class CircuitElement : Element
     {
 
     }
+    public CircuitElement(Texture2D sprite, int width, int height) : base(sprite, width, height)
+    {
+
+    }
 
     public void AddConnectionPoint(int Xoffset, int Yoffset)
     {

@@ -5,7 +5,7 @@ public class Button : CircuitElement
     public bool isPressed;
     Texture2D upSprite;
     Texture2D downSprite;
-    public Button(Board board) : base(Raylib.LoadTexture("assets/button.png"))
+    public Button() : base(Raylib.LoadTexture("assets/button.png"))
     {
         isPressed = false;
         

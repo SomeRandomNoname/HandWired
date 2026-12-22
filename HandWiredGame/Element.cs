@@ -10,10 +10,6 @@ public class Element
     public int Height;
 
     protected Texture2D sprite;
-    public Element()
-    {
-        X = 500; Y = 500; Width = 1; Height = 1;
-    }
 
     public Element(Texture2D sprite)
     {

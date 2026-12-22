@@ -17,47 +17,27 @@ public class EventProcessor
     {
         
         userUI.DrawAllElements();
+
+        ProcessInput(board);
         
-        //Deactivate all ConnectionPoints
-        foreach(Element el in board.activeElements)
-        {
-            if (el is CircuitElement circEl)
-            {
-                foreach(ConnectionPoint point in circEl.connectionPoints)
-                {
-                    point.DeActivate();
-                }
-            }
-        }
+        DeactivateAllConnectionPoints(board);
 
-        if (board.GetElementAt(Raylib.GetMousePosition()) is Button button)
-        {
-            if (Raylib.IsMouseButtonDown(MouseButton.Right))
-            {
-                button.Press();
-            }
-            else button.UnPress();
-        }
-
-        board.Update();
         bool wiresChanged = true;
         while(wiresChanged)
         {
+            board.Update();
             wiresChanged = false;
-            foreach(Element el in board.activeElements)
+            foreach(Wire wire in board.allWires)
             {
-                if (el is Wire wire)
+                if (wire.connectionFirst.isActive && !wire.connectionSecond.isActive)
                 {
-                    if (wire.connectionFirst.isActive && !wire.connectionSecond.isActive)
-                    {
-                        wire.connectionSecond.Activate();
-                        wiresChanged = true;
-                    }
-                    else if (wire.connectionSecond.isActive && !wire.connectionFirst.isActive)
-                    {
-                        wire.connectionFirst.Activate();
-                        wiresChanged = true;
-                    }
+                    wire.connectionSecond.Activate();
+                    wiresChanged = true;
+                }
+                else if (wire.connectionSecond.isActive && !wire.connectionFirst.isActive)
+                {
+                    wire.connectionFirst.Activate();
+                    wiresChanged = true;
                 }
             }
         }
@@ -94,11 +74,19 @@ public class EventProcessor
             }
         }
 
+        //Draw wire to cursor
         if (selectedPoint != null)
         {
             Raylib.DrawLineBezier(new Vector2(selectedPoint.X + 10, selectedPoint.Y + 10), Raylib.GetMousePosition(), 5, Raylib_cs.Color.Orange);
         }
 
+        
+        
+        board.Update();
+    }
+
+    public void ProcessInput(Board board)
+    {
         //Processing LMB
         if (Raylib.IsMouseButtonDown(MouseButton.Left))
         {
@@ -115,17 +103,6 @@ public class EventProcessor
                     (int)Raylib.GetMousePosition().Y - (currentlyHeld.Height / 2));
             }   
         }
-        
-        
-
-        
-        
-        if (Raylib.IsMouseButtonReleased(MouseButton.Left))
-        {
-            currentlyHeld = null;
-        }
-        if (Raylib.IsKeyPressed(KeyboardKey.F11)) Raylib.ToggleBorderlessWindowed();
-
         //Processing B
         if (Raylib.IsKeyPressed(KeyboardKey.B))
         {
@@ -141,7 +118,42 @@ public class EventProcessor
                 if (el is Diode diode) diode.TurnOff();
             }
         }
+        if (Raylib.IsMouseButtonReleased(MouseButton.Left))
+        {
+            currentlyHeld = null;
+        }
+        if (Raylib.IsKeyPressed(KeyboardKey.F11)) Raylib.ToggleBorderlessWindowed();
 
-        board.Update();
+        if (board.GetElementAt(Raylib.GetMousePosition()) is Button button)
+        {
+            if (Raylib.IsMouseButtonDown(MouseButton.Right))
+            {
+                button.Press();
+            }
+            else button.UnPress();
+        }
+        if (board.GetElementAt(Raylib.GetMousePosition()) is Switch sw)
+        {
+            if (Raylib.IsMouseButtonPressed(MouseButton.Right))
+            {
+                sw.Toggle();
+            }
+        }
+
+    }
+
+    public void DeactivateAllConnectionPoints(Board board)
+    {
+        //Deactivate all ConnectionPoints
+        foreach(Element el in board.activeElements)
+        {
+            if (el is CircuitElement circEl)
+            {
+                foreach(ConnectionPoint point in circEl.connectionPoints)
+                {
+                    point.DeActivate();
+                }
+            }
+        }
     }
 }

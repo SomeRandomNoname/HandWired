@@ -23,11 +23,17 @@ internal static class HandWired
         UserUI userUI = new UserUI();
         userUI.activateElement(userUI.UIElements[0]);
 
-        Diode diode = new Diode(gameBoard);
+        Diode diode = new Diode();
         gameBoard.AddElement(diode);
 
-        Button button = new Button(gameBoard);
+        Button button = new Button();
         gameBoard.AddElement(button);
+
+        Transistor transistor = new Transistor();
+        gameBoard.AddElement(transistor);
+
+        Switch sw = new Switch();
+        gameBoard.AddElement(sw);
         
         while (!Raylib.WindowShouldClose())
         {

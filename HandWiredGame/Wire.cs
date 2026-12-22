@@ -2,18 +2,18 @@ using System.Drawing;
 using System.Numerics;
 using Raylib_cs;
 
-public class Wire : Element
+public class Wire
 {
     public ConnectionPoint connectionFirst;
     public ConnectionPoint connectionSecond;
 
-    public Wire(ConnectionPoint connectionFirst, ConnectionPoint connectionSecond) : base()
+    public Wire(ConnectionPoint connectionFirst, ConnectionPoint connectionSecond)
     {
         this.connectionFirst = connectionFirst;
         this.connectionSecond = connectionSecond;
     }
 
-    override public void Draw()
+    public void Draw()
     {
         if (connectionFirst != null && connectionSecond != null)
         {
