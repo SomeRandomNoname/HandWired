@@ -1,13 +1,13 @@
 using System.Data;
 using Raylib_cs;
 
-public class Switch : CircuitElement
+public class Switch : CircuitElement, IClickable
 {
     bool isTurnedOn;
     public Switch() : base(Raylib.LoadTexture("assets/switch.png"))
     {
         isTurnedOn = false;
-        AddConnectionPoint(Width / 2, Height - 10);
+        AddConnectionPoint(Width / 2, Height - 10, ConnectionPoint.Direction.Output);
     }
 
     public void Toggle()
@@ -24,9 +24,21 @@ public class Switch : CircuitElement
         }
     }
 
+    public void OnRMBPressed()
+    {
+        Toggle();
+    }
+
+
     public override void Update()
     {
         if (isTurnedOn) connectionPoints[0].Activate();
+    }
+
+    public override void Draw()
+    {
+        base.Draw();
+        //Raylib.DrawRectangleLines(X, Y, Width, Height, Color.Red);
     }
 
 }

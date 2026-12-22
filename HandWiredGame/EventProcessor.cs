@@ -6,8 +6,8 @@ using System.Reflection.Metadata.Ecma335;
 
 public class EventProcessor
 {
-    Element currentlyHeld = null;
-    ConnectionPoint selectedPoint = null;
+    Element currentlyHeld;
+    ConnectionPoint selectedPoint;
     public EventProcessor()
     {
         
@@ -20,59 +20,53 @@ public class EventProcessor
 
         ProcessInput(board);
         
-        DeactivateAllConnectionPoints(board);
+        DeactivateAllInputConnectionPoints(board);
 
+        //Recalculate all wire signals
         bool wiresChanged = true;
-        while(wiresChanged)
+
+        board.Update();
+
+        while (wiresChanged)
         {
-            board.Update();
             wiresChanged = false;
-            foreach(Wire wire in board.allWires)
+            foreach (Wire wire in board.allWires)
             {
-                if (wire.connectionFirst.isActive && !wire.connectionSecond.isActive)
-                {
-                    wire.connectionSecond.Activate();
-                    wiresChanged = true;
-                }
-                else if (wire.connectionSecond.isActive && !wire.connectionFirst.isActive)
-                {
-                    wire.connectionFirst.Activate();
-                    wiresChanged = true;
-                }
+                if (wire.TryTransmit()) wiresChanged = true;
             }
         }
-
+        board.Update();
 
         //Processing Wire Creation
-        if (Raylib.IsKeyPressed(KeyboardKey.C))
-        {
-            List<Element> allElementsAtMouse = board.GetAllElementsAt(Raylib.GetMousePosition());
-            foreach (Element el in allElementsAtMouse)
+            if (Raylib.IsKeyPressed(KeyboardKey.C))
             {
-                if (el is not ConnectionPoint point) continue;
-                //If we havent selected anything yet
-                if (selectedPoint == null)
+                List<Element> allElementsAtMouse = board.GetAllElementsAt(Raylib.GetMousePosition());
+                foreach (Element el in allElementsAtMouse)
                 {
-                    selectedPoint = point;
-                    break;
-                }
-                //Unselecting the point
-                if (selectedPoint == point)
-                {
+                    if (el is not ConnectionPoint point) continue;
+                    //If we havent selected anything yet
+                    if (selectedPoint == null)
+                    {
+                        selectedPoint = point;
+                        break;
+                    }
+                    //Unselecting the point
+                    if (selectedPoint == point)
+                    {
+                        selectedPoint = null;
+                        break;
+                    }
+                    //If we are trying to connect points that are already connected
+                    if (board.RemoveWire(selectedPoint, point))
+                    {
+                        selectedPoint = null;
+                        break;
+                    }
+                    //If we are trying to connect points that arent connected yet
+                    board.AddElement(new Wire(selectedPoint, point));
                     selectedPoint = null;
-                    break;
                 }
-                //If we are trying to connect points that are already connected
-                if (board.RemoveWire(selectedPoint, point))
-                {
-                    selectedPoint = null;
-                    break;
-                }
-                //If we are trying to connect points that arent connected yet
-                board.AddElement(new Wire(selectedPoint, point));
-                selectedPoint = null;
             }
-        }
 
         //Draw wire to cursor
         if (selectedPoint != null)
@@ -81,13 +75,13 @@ public class EventProcessor
         }
 
         
-        
+        //Update all CircuitElements (Should be on or off)
         board.Update();
     }
 
     public void ProcessInput(Board board)
     {
-        //Processing LMB
+        //Processing LMB dragging
         if (Raylib.IsMouseButtonDown(MouseButton.Left))
         {
             if (board.GetElementAt(Raylib.GetMousePosition()) != null
@@ -101,21 +95,6 @@ public class EventProcessor
                 currentlyHeld.UpdateCoordinates(
                     (int)Raylib.GetMousePosition().X - (currentlyHeld.Width / 2),
                     (int)Raylib.GetMousePosition().Y - (currentlyHeld.Height / 2));
-            }   
-        }
-        //Processing B
-        if (Raylib.IsKeyPressed(KeyboardKey.B))
-        {
-            foreach (Element el in board.activeElements)
-            {
-                if (el is Diode diode) diode.TurnOn();
-            }
-        }
-        if (Raylib.IsKeyReleased(KeyboardKey.B))
-        {
-            foreach (Element el in board.activeElements)
-            {
-                if (el is Diode diode) diode.TurnOff();
             }
         }
         if (Raylib.IsMouseButtonReleased(MouseButton.Left))
@@ -124,35 +103,31 @@ public class EventProcessor
         }
         if (Raylib.IsKeyPressed(KeyboardKey.F11)) Raylib.ToggleBorderlessWindowed();
 
-        if (board.GetElementAt(Raylib.GetMousePosition()) is Button button)
+        if (Raylib.IsMouseButtonPressed(MouseButton.Right))
         {
-            if (Raylib.IsMouseButtonDown(MouseButton.Right))
+            if (board.GetElementAt(Raylib.GetMousePosition()) is IClickable el)
             {
-                button.Press();
-            }
-            else button.UnPress();
-        }
-        if (board.GetElementAt(Raylib.GetMousePosition()) is Switch sw)
-        {
-            if (Raylib.IsMouseButtonPressed(MouseButton.Right))
-            {
-                sw.Toggle();
+                el.OnRMBPressed();
             }
         }
-
+        if (Raylib.IsMouseButtonReleased(MouseButton.Right))
+        {
+            if (board.GetElementAt(Raylib.GetMousePosition()) is IClickable el)
+            {
+                el.OnRMBReleased();
+            }
+        }
     }
 
-    public void DeactivateAllConnectionPoints(Board board)
+    public void DeactivateAllInputConnectionPoints(Board board)
     {
         //Deactivate all ConnectionPoints
         foreach(Element el in board.activeElements)
         {
-            if (el is CircuitElement circEl)
+            if (el is not CircuitElement circEl) continue;
+            foreach(ConnectionPoint point in circEl.connectionPoints)
             {
-                foreach(ConnectionPoint point in circEl.connectionPoints)
-                {
-                    point.DeActivate();
-                }
+                if (point.direction == ConnectionPoint.Direction.Input) point.DeActivate();
             }
         }
     }

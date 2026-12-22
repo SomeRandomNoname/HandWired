@@ -6,7 +6,7 @@ public class Diode : CircuitElement
     public Diode() : base(Raylib.LoadTexture("assets/diode.png"))
     {
         isLitUp = false;
-        AddConnectionPoint(this.Width / 2 - 10, 70);
+        AddConnectionPoint(this.Width / 2 - 10, 70, ConnectionPoint.Direction.Input);
         sprite = Raylib.LoadTexture("assets/diode.png");
     }
 

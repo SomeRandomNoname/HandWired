@@ -6,9 +6,9 @@ class Transistor : CircuitElement
     {
         int mid = Width / 2 - 10;
         int interval = 25;
-        AddConnectionPoint(mid, Height - Height / 8);
-        AddConnectionPoint(mid - interval, Height - Height / 8);
-        AddConnectionPoint(mid + interval, Height - Height / 8);
+        AddConnectionPoint(mid, Height - Height / 8, ConnectionPoint.Direction.Input);
+        AddConnectionPoint(mid - interval, Height - Height / 8, ConnectionPoint.Direction.Input);
+        AddConnectionPoint(mid + interval, Height - Height / 8, ConnectionPoint.Direction.Output);
     }
 
     public override void Update()

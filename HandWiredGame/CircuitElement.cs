@@ -12,9 +12,9 @@ public class CircuitElement : Element
 
     }
 
-    public void AddConnectionPoint(int Xoffset, int Yoffset)
+    public void AddConnectionPoint(int Xoffset, int Yoffset, ConnectionPoint.Direction direction)
     {
-        connectionPoints.Add(new ConnectionPoint(Xoffset, Yoffset));
+        connectionPoints.Add(new ConnectionPoint(Xoffset, Yoffset, direction));
     }
 
     public override void Draw()

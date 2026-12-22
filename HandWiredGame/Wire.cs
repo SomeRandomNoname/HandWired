@@ -22,7 +22,28 @@ public class Wire
                  new Vector2(connectionSecond.X + 10, connectionSecond.Y + 10),
                  5, Raylib_cs.Color.Orange);
         }
-        
+
+    }
+
+    public bool TryTransmit()
+    {
+        if (connectionFirst.direction == ConnectionPoint.Direction.Output
+        && connectionSecond.direction == ConnectionPoint.Direction.Input
+        && connectionFirst.isActive
+        && !connectionSecond.isActive)
+        {
+            connectionSecond.Activate();
+            return true;
+        }
+        if (connectionSecond.direction == ConnectionPoint.Direction.Output
+        && connectionFirst.direction == ConnectionPoint.Direction.Input
+        && connectionSecond.isActive
+        && !connectionFirst.isActive)
+        {
+            connectionFirst.Activate();
+            return true;
+        }
+        return false;
     }
 
 }
