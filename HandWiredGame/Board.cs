@@ -41,15 +41,14 @@ public class Board
         foreach(Element el in activeElements)
         {
             Rectangle elementHitbox = new Rectangle(el.X, el.Y, el.Width, el.Height);
-            if (!Raylib.CheckCollisionPointRec(point, elementHitbox)) continue;
-
+            
             if (el is not CircuitElement circEl)
             {
                 elementsAt.Add(el);
                 continue;
             }
-            
-            foreach(ConnectionPoint conPoint in circEl.connectionPoints)
+
+            foreach (ConnectionPoint conPoint in circEl.connectionPoints)
             {
                 Rectangle conPointRect = new Rectangle(conPoint.X, conPoint.Y, conPoint.Width, conPoint.Height);
                 if (Raylib.CheckCollisionPointRec(point, conPointRect)) elementsAt.Add(conPoint);

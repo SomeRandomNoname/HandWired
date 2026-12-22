@@ -7,8 +7,8 @@ public class Diode : CircuitElement
     {
         isLitUp = false;
         int mid = this.Width / 2;
-        AddConnectionPoint(mid - 15 - 10, this.Height - 20, ConnectionPoint.Direction.Input);
-        AddConnectionPoint(mid + 15 - 10, this.Height - 20, ConnectionPoint.Direction.Output);
+        AddConnectionPoint(mid - 15, this.Height, ConnectionPoint.Direction.Input);
+        AddConnectionPoint(mid + 15, this.Height, ConnectionPoint.Direction.Output);
         sprite = Raylib.LoadTexture("assets/diode.png");
     }
 

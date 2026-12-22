@@ -33,6 +33,9 @@ internal static class HandWired
 
         gameBoard.AddElement(new Switch());
         gameBoard.AddElement(new Switch());
+
+        gameBoard.AddElement(new Invertor());
+        gameBoard.AddElement(new Invertor());
         
         while (!Raylib.WindowShouldClose())
         {

@@ -1,4 +1,5 @@
 using Raylib_cs;
+using System.Drawing;
 using System.Numerics;
 public class CircuitElement : Element
 {
@@ -22,16 +23,16 @@ public class CircuitElement : Element
         base.Draw();
         foreach (ConnectionPoint point in connectionPoints)
         {
-            point.UpdateCoordinates(X + point.Xoffset, Y + point.Yoffset);
+            point.UpdateCoordinates(X + point.Xoffset - point.Width / 2, Y + point.Yoffset - point.Height / 2);
             point.Draw();
         }
     }
-    virtual public void Draw(Color tint)
+    virtual public void Draw(Raylib_cs.Color tint)
     {
         base.Draw(tint);
         foreach (ConnectionPoint point in connectionPoints)
         {
-            point.UpdateCoordinates(X + point.Xoffset, Y + point.Yoffset);
+            point.UpdateCoordinates(X + point.Xoffset - point.Width / 2, Y + point.Yoffset - point.Height / 2);
             point.Draw();
         }
     }

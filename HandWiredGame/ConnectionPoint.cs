@@ -27,7 +27,7 @@ public class ConnectionPoint : Element
     public override void Draw()
     {
         base.Draw();
-        //Raylib.DrawRectangleLines(X, Y, Width, Height, Color.Red);
+        Raylib.DrawRectangleLines(X, Y, Width, Height, Color.Red);
     }
 
     public void Activate()

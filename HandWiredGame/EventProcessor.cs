@@ -21,6 +21,7 @@ public class EventProcessor
         ProcessInput(board);
         
         DeactivateAllInputConnectionPoints(board);
+        board.Update();
 
         //Recalculate all wire signals
         bool wiresChanged = true;
@@ -29,14 +30,16 @@ public class EventProcessor
 
         while (wiresChanged)
         {
-            board.Update();
             wiresChanged = false;
             foreach (Wire wire in board.allWires)
             {
-                if (wire.TryTransmit()) wiresChanged = true;
+                if (wire.TryTransmit())
+                {
+                    wiresChanged = true;
+                    board.Update();
+                }    
             }
         }
-        board.Update();
 
         //Processing Wire Creation
             if (Raylib.IsKeyPressed(KeyboardKey.C))
@@ -74,10 +77,6 @@ public class EventProcessor
         {
             Raylib.DrawLineBezier(new Vector2(selectedPoint.X + 10, selectedPoint.Y + 10), Raylib.GetMousePosition(), 5, Raylib_cs.Color.Orange);
         }
-
-        
-        //Update all CircuitElements (Should be on or off)
-        board.Update();
     }
 
     public void ProcessInput(Board board)

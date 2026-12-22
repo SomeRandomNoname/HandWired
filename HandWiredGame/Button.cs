@@ -6,7 +6,7 @@ public class Button : CircuitElement, IClickable
     public Button() : base(Raylib.LoadTexture("assets/button.png"))
     {
         isPressed = false;
-        AddConnectionPoint((this.Width / 2) - 10, this.Height - 20, ConnectionPoint.Direction.Output);
+        AddConnectionPoint(this.Width / 2, this.Height - 20, ConnectionPoint.Direction.Output);
     }
 
     public override void Update()
