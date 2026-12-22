@@ -1,15 +1,6 @@
 using System.Diagnostics.Tracing;
 using Raylib_cs;
 
-enum itemType
-    {
-        None,
-        Button,
-        Diode,
-        Switch,
-        MemoryCell,
-        Transistor,
-    }
 
 public class Toolbar : UIElement
 {
@@ -26,6 +17,7 @@ public class Toolbar : UIElement
         slots.Add(new ToolbarItem(new Switch(), toolbarHeight));
         slots.Add(new ToolbarItem(new MemoryCell(), toolbarHeight));
         slots.Add(new ToolbarItem(new Transistor(), toolbarHeight));
+        slots.Add(new ToolbarItem(new Invertor(), toolbarHeight));
     }
 
     public override void Draw()
