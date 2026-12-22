@@ -107,11 +107,18 @@ public class EventProcessor
         //Toggle fullscreen
         if (Raylib.IsKeyPressed(KeyboardKey.F11)) Raylib.ToggleBorderlessWindowed();
 
-        if (Raylib.IsMouseButtonPressed(MouseButton.Right))
+        if (Raylib.IsMouseButtonDown(MouseButton.Right))
         {
             if (board.GetElementAt(Raylib.GetMousePosition()) is IClickableRMB el)
             {
                 el.OnRMBPressed();
+            }
+        }
+        if (Raylib.IsMouseButtonReleased(MouseButton.Right))
+        {
+            if (board.GetElementAt(Raylib.GetMousePosition()) is IClickableRMB el)
+            {
+                el.OnRMBReleased();
             }
         }
     }
