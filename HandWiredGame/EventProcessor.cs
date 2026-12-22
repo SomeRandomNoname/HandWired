@@ -18,7 +18,7 @@ public class EventProcessor
         
         userUI.DrawAllElements();
 
-        ProcessInput(board);
+        ProcessInput(board, userUI);
         
         DeactivateAllInputConnectionPoints(board);
         board.Update();
@@ -79,17 +79,35 @@ public class EventProcessor
         }
     }
 
-    public void ProcessInput(Board board)
+    public void ProcessInput(Board board, UserUI userUI)
     {
-        //Processing LMB dragging
+        // //Processing LMB dragging
+        // if (Raylib.IsMouseButtonDown(MouseButton.Left))
+        // {
+        //     if (board.GetElementAt(Raylib.GetMousePosition()) != null
+        //     && currentlyHeld == null)
+        //     {
+        //         currentlyHeld = board.GetElementAt(Raylib.GetMousePosition());
+        //     }
+
+        //     if (currentlyHeld != null)
+        //     {
+        //         currentlyHeld.UpdateCoordinates(
+        //             (int)Raylib.GetMousePosition().X - (currentlyHeld.Width / 2),
+        //             (int)Raylib.GetMousePosition().Y - (currentlyHeld.Height / 2));
+        //     }
+        // }
+
         if (Raylib.IsMouseButtonDown(MouseButton.Left))
         {
-            if (board.GetElementAt(Raylib.GetMousePosition()) != null
-            && currentlyHeld == null)
+            if (board.GetElementAt(Raylib.GetMousePosition()) is IDraggable el && currentlyHeld == null)
             {
-                currentlyHeld = board.GetElementAt(Raylib.GetMousePosition());
+                el.OnLMBDown(board, ref currentlyHeld);
             }
-
+            if (userUI.GetElementAt(Raylib.GetMousePosition()) is IDraggable uiEl && currentlyHeld == null)
+            {
+                uiEl.OnLMBDown(board, ref currentlyHeld);
+            }
             if (currentlyHeld != null)
             {
                 currentlyHeld.UpdateCoordinates(
@@ -97,6 +115,7 @@ public class EventProcessor
                     (int)Raylib.GetMousePosition().Y - (currentlyHeld.Height / 2));
             }
         }
+
         if (Raylib.IsMouseButtonReleased(MouseButton.Left))
         {
             currentlyHeld = null;
@@ -105,14 +124,14 @@ public class EventProcessor
 
         if (Raylib.IsMouseButtonPressed(MouseButton.Right))
         {
-            if (board.GetElementAt(Raylib.GetMousePosition()) is IClickable el)
+            if (board.GetElementAt(Raylib.GetMousePosition()) is IClickableRMB el)
             {
                 el.OnRMBPressed();
             }
         }
         if (Raylib.IsMouseButtonReleased(MouseButton.Right))
         {
-            if (board.GetElementAt(Raylib.GetMousePosition()) is IClickable el)
+            if (board.GetElementAt(Raylib.GetMousePosition()) is IClickableRMB el)
             {
                 el.OnRMBReleased();
             }

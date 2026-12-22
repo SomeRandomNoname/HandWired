@@ -22,6 +22,11 @@ public class Element
         this.sprite = sprite;
     }
 
+    public Texture2D GetSprite()
+    {
+        return sprite;
+    }
+
     public void UpdateCoordinates(int x, int y)
     {
         X = x;

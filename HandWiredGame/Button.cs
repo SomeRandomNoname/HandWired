@@ -1,6 +1,6 @@
 using Raylib_cs;
 
-public class Button : CircuitElement, IClickable
+public class Button : CircuitElement, IClickableRMB
 {
     public bool isPressed;
     public Button() : base(Raylib.LoadTexture("assets/button.png"))

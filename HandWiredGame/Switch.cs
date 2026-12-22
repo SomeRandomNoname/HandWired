@@ -1,7 +1,7 @@
 using System.Data;
 using Raylib_cs;
 
-public class Switch : CircuitElement, IClickable
+public class Switch : CircuitElement, IClickableRMB
 {
     bool isTurnedOn;
     public Switch() : base(Raylib.LoadTexture("assets/switch.png"))

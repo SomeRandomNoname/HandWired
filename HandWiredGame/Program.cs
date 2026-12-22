@@ -24,18 +24,18 @@ internal static class HandWired
         userUI.activateElement(userUI.UIElements[0]);
 
         gameBoard.AddElement(new Diode());
-        gameBoard.AddElement(new Diode());
+        // gameBoard.AddElement(new Diode());
 
-        gameBoard.AddElement(new Button());
+        // gameBoard.AddElement(new Button());
 
-        gameBoard.AddElement(new Transistor());
-        gameBoard.AddElement(new Transistor());
+        // gameBoard.AddElement(new Transistor());
+        // gameBoard.AddElement(new Transistor());
 
-        gameBoard.AddElement(new Switch());
-        gameBoard.AddElement(new Switch());
+        // gameBoard.AddElement(new Switch());
+        // gameBoard.AddElement(new Switch());
 
-        gameBoard.AddElement(new Invertor());
-        gameBoard.AddElement(new Invertor());
+        // gameBoard.AddElement(new Invertor());
+        // gameBoard.AddElement(new Invertor());
         
         while (!Raylib.WindowShouldClose())
         {
