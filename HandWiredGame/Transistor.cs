@@ -17,5 +17,6 @@ class Transistor : CircuitElement
         {
             connectionPoints[2].Activate();
         }
+        else connectionPoints[2].DeActivate();
     }
 }

@@ -22,22 +22,23 @@ public class EventProcessor
         
         DeactivateAllInputConnectionPoints(board);
 
-        board.Update();
+        //board.Update();
 
         //Recalculate all wire signals
         bool wiresChanged = true;
-        while (wiresChanged)
+        //while (wiresChanged)
+        //{
+        //wiresChanged = false;
+        foreach (Wire wire in board.allWires)
         {
-            wiresChanged = false;
-            foreach (Wire wire in board.allWires)
+            if (wire.TryTransmit())
             {
-                if (wire.TryTransmit())
-                {
-                    wiresChanged = true;
-                    board.Update();
-                }
+                wiresChanged = true;
+                
             }
         }
+        board.Update();
+        //}
 
         //Processing Wire Creation
             if (Raylib.IsKeyPressed(KeyboardKey.C))
